@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anusha C | AI & Data Science Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0a0f;--surface:#111118;--card:#16161f;--border:#1e1e2e;
+    --accent:#7c6af7;--accent2:#5de8c1;--text:#f0f0f8;--muted:#8888aa;
+    --subtle:#2a2a40;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);min-height:100vh;font-family:'Inter',sans-serif;font-size:15px;line-height:1.7}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:900px;margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 0}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto;padding:0 24px}
+  .nav-logo{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;letter-spacing:-0.3px}
+  .nav-logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:28px;font-size:13px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text);transition:color .2s}
+  .nav-badge{background:linear-gradient(135deg,#7c6af7,#5de8c1);color:#fff;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;letter-spacing:0.5px}
+
+  .hero{padding:88px 0 72px;border-bottom:1px solid var(--border)}
+  .hero-tag{display:inline-flex;align-items:center;gap:6px;background:var(--subtle);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:12px;color:var(--accent);font-weight:500;margin-bottom:28px;letter-spacing:0.4px}
+  .hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent2);display:inline-block;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(36px,5vw,56px);font-weight:700;line-height:1.1;letter-spacing:-1.5px;margin-bottom:8px}
+  h1 .grad{background:linear-gradient(90deg,#7c6af7,#5de8c1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .hero-sub{font-size:18px;color:var(--muted);margin:16px 0 28px;max-width:540px;line-height:1.6}
+  .hero-sub strong{color:var(--text);font-weight:500}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:48px}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;border:none;text-decoration:none}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#6b59e6;transform:translateY(-1px)}
+  .btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+  .stat-num{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--accent)}
+  .stat-num.teal{color:var(--accent2)}
+  .stat-label{font-size:12px;color:var(--muted);margin-top:2px}
+
+  section{padding:64px 0;border-bottom:1px solid var(--border)}
+  .section-eyebrow{font-size:11px;font-weight:600;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+  .section-title{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;letter-spacing:-0.5px;margin-bottom:32px}
+  .section-title span{color:var(--accent)}
+
+  .pe-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .pe-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;transition:border-color .2s}
+  .pe-card:hover{border-color:var(--accent)}
+  .pe-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:12px}
+  .pe-card h4{font-size:14px;font-weight:600;margin-bottom:6px}
+  .pe-card p{font-size:13px;color:var(--muted);line-height:1.6}
+  .pe-tools{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--subtle);border:1px solid var(--border);border-radius:6px;padding:5px 12px;font-size:12px;color:var(--muted);font-weight:500}
+  .chip.hi{background:rgba(124,106,247,.1);border-color:rgba(124,106,247,.3);color:var(--accent)}
+  .chip.teal{background:rgba(93,232,193,.1);border-color:rgba(93,232,193,.3);color:var(--accent2)}
+
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .skill-cat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
+  .skill-cat h4{font-size:13px;font-weight:600;color:var(--accent);margin-bottom:12px}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{background:var(--subtle);border-radius:5px;padding:4px 10px;font-size:11.5px;color:var(--text)}
+
+  .proj-list{display:flex;flex-direction:column;gap:16px}
+  .proj-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;transition:all .2s;position:relative;overflow:hidden}
+  .proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:opacity .2s}
+  .proj-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .proj-card:hover::before{opacity:1}
+  .proj-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px}
+  .proj-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;letter-spacing:-0.3px}
+  .proj-year{font-size:12px;color:var(--muted);background:var(--subtle);padding:3px 10px;border-radius:20px;white-space:nowrap}
+  .proj-desc{font-size:13.5px;color:var(--muted);line-height:1.65;margin-bottom:14px}
+  .proj-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .ptag{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
+  .ptag.p{background:rgba(124,106,247,.12);color:var(--accent);border:1px solid rgba(124,106,247,.25)}
+  .ptag.t{background:rgba(93,232,193,.1);color:var(--accent2);border:1px solid rgba(93,232,193,.2)}
+  .ptag.g{background:rgba(239,154,39,.1);color:#efaa27;border:1px solid rgba(239,154,39,.2)}
+  .highlight-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(93,232,193,.1);border:1px solid rgba(93,232,193,.25);border-radius:6px;padding:5px 12px;font-size:12px;color:var(--accent2);font-weight:600;margin-bottom:10px}
+
+  .cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .cert-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;display:flex;align-items:center;gap:14px;transition:border-color .2s}
+  .cert-card:hover{border-color:var(--accent)}
+  .cert-logo{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+  .cert-info h4{font-size:13.5px;font-weight:500;margin-bottom:2px}
+  .cert-info p{font-size:12px;color:var(--muted)}
+
+  .contact-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .contact-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;transition:all .2s;text-decoration:none;display:block}
+  .contact-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .contact-icon{font-size:24px;margin-bottom:8px}
+  .contact-label{font-size:12px;color:var(--muted);margin-bottom:4px}
+  .contact-val{font-size:13px;font-weight:500;color:var(--accent)}
+
+  .footer{padding:32px 0;text-align:center;font-size:13px;color:var(--muted)}
+  .footer span{color:var(--accent)}
+
+  @media(max-width:640px){
+    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .skills-grid{grid-template-columns:1fr}
+    .pe-grid{grid-template-columns:1fr}
+    .cert-grid{grid-template-columns:1fr}
+    .contact-row{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Anusha <span>C</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#prompting">Prompting</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-badge">Open to Work</div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="container">
+    <div class="hero-tag">Prompt Engineer Intern Candidate · Bangalore</div>
+    <h1>Hi, I'm Anusha C<br><span class="grad">AI & Data Science</span></h1>
+    <p class="hero-sub">M.Tech Integrated student at <strong>VIT</strong>, specialising in Data Science. I build intelligent systems using ML, deep learning, and GenAI — and I love crafting prompts that make LLMs actually useful.</p>
+    <div class="hero-cta">
+      <a href="mailto:anushastudent2004@gmail.com" class="btn btn-primary">✉ Get in Touch</a>
+      <a href="https://www.linkedin.com/in/anusha-c" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+      <a href="https://github.com/anusha-c" target="_blank" class="btn btn-outline">GitHub ↗</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">8.02</div><div class="stat-label">CGPA at VIT</div></div>
+      <div class="stat"><div class="stat-num teal">3</div><div class="stat-label">AI/ML Projects</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-label">Certifications</div></div>
+      <div class="stat"><div class="stat-num teal">90%</div><div class="stat-label">Best Model Accuracy</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="container">
+    <div class="section-eyebrow">Who I Am</div>
+    <div class="section-title">Candidate <span>Introduction</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start">
+      <div>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:16px">I'm a 3rd-year M.Tech (Integrated) student in Computer Science & Data Science at Vellore Institute of Technology. I work at the intersection of data, machine learning, and generative AI — building systems that turn complex data into meaningful decisions.</p>
+        <p style="color:var(--muted);line-height:1.8">My projects span healthcare prediction, precision agriculture, and IoT — all with a common thread: using AI to solve real, human problems. I actively use tools like ChatGPT, Claude, and Gemini in my workflow, and I'm deeply interested in prompt engineering as a discipline for making LLMs more reliable and useful.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Education</div>
+          <div style="font-weight:500;font-size:14px">M.Tech (Integrated) CSE — Data Science</div>
+          <div style="font-size:13px;color:var(--muted)">Vellore Institute of Technology · 2022–2027</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Location</div>
+          <div style="font-weight:500;font-size:14px">Bangalore — Available Onsite</div>
+          <div style="font-size:13px;color:var(--muted)">Ready for 6-month internship commitment</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px">AI Tools I Use Daily</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+            <span class="chip hi">Claude</span><span class="chip hi">ChatGPT</span><span class="chip teal">Gemini</span><span class="chip">Copilot</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prompting">
+  <div class="container">
+    <div class="section-eyebrow">Core Competency</div>
+    <div class="section-title">Prompt <span>Engineering</span></div>
+    <div class="pe-grid">
+      <div class="pe-card">
+        <div class="pe-icon" style="background:rgba(124,106,247,.12);color:var(--accent)">🎯</div>
+        <h4>Zero-Shot & Few-Shot Prompting</h4>
+        <p>Designing prompts that work without examples, and structuring few-shot demonstrations to guide model behaviour on classification, extraction, and generation tasks.</p>
+      </div>
+      <div class="pe-card">
+        <div class="pe-icon" style="background:rgba(93,232,193,.12);color:var(--accent2)">🔗</div>
+        <h4>Chain-of-Thought Prompting</h4>
+        <p>Breaking complex reasoning into intermediate steps to improve accuracy on multi-step problems — particularly useful in my disease prediction and health analytics projects.</p>
+      </div>
+      <div class="pe-card">
+        <div class="pe-icon" style="background:rgba(124,106,247,.12);color:var(--accent)">🎭</div>
+        <h4>Role-Based Prompting</h4>
+        <p>Assigning expert personas (medical advisor, data analyst, agronomist) to shape tone, depth, and domain-specific framing of LLM responses.</p>
+      </div>
+      <div class="pe-card">
+        <div class="pe-icon" style="background:rgba(93,232,193,.12);color:var(--accent2)">📋</div>
+        <h4>Structured Output Prompting</h4>
+        <p>Enforcing JSON, markdown tables, or custom formats in LLM outputs — enabling seamless integration with APIs and automated pipelines.</p>
+      </div>
+    </div>
+    <div class="pe-tools">
+      <span style="font-size:12px;color:var(--muted);align-self:center;margin-right:4px">Models & Platforms:</span>
+      <span class="chip hi">Claude (Anthropic)</span>
+      <span class="chip hi">GPT-4 / ChatGPT</span>
+      <span class="chip teal">Gemini</span>
+      <span class="chip teal">GitHub Copilot</span>
+      <span class="chip">REST APIs</span>
+      <span class="chip">JSON Structured Outputs</span>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-eyebrow">Technical Skills</div>
+    <div class="section-title">What I <span>Work With</span></div>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <h4>🐍 Languages</h4>
+        <div class="skill-tags">
+          <span class="tag">Python</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">R</span><span class="tag">SQL</span><span class="tag">C/C++</span><span class="tag">HTML/CSS</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>🤖 AI / ML</h4>
+        <div class="skill-tags">
+          <span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">Scikit-Learn</span><span class="tag">NumPy</span><span class="tag">Pandas</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>📊 Data & Viz</h4>
+        <div class="skill-tags">
+          <span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Plotly</span><span class="tag">Kibana</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>⚙️ Tools & Infra</h4>
+        <div class="skill-tags">
+          <span class="tag">Flask</span><span class="tag">Jupyter</span><span class="tag">VS Code</span><span class="tag">Apache Kafka</span><span class="tag">Airflow</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>☁️ Cloud & APIs</h4>
+        <div class="skill-tags">
+          <span class="tag">Microsoft Azure</span><span class="tag">REST APIs</span><span class="tag">JSON</span><span class="tag">Elasticsearch</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>🧠 GenAI Interest</h4>
+        <div class="skill-tags">
+          <span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">AI Agents</span><span class="tag">LangChain</span><span class="tag">Prompt Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-eyebrow">Portfolio</div>
+    <div class="section-title">Project <span>Demonstrations</span></div>
+    <div class="proj-list">
+      <div class="proj-card">
+        <div class="proj-header">
+          <div class="proj-title">Personalised Health Assistance System</div>
+          <div class="proj-year">2024</div>
+        </div>
+        <p class="proj-desc">Built a machine learning system that predicts diseases from user-reported symptoms and severity levels. The system performs data preprocessing, symptom analysis, and model evaluation, then provides personalised precautionary recommendations — enabling early intervention and informed healthcare decision-making.</p>
+        <div style="margin-bottom:12px">
+          <span class="highlight-badge">🏥 Prompt Relevance: Role-based + CoT prompting for medical context generation</span>
+        </div>
+        <div class="proj-tags">
+          <span class="ptag p">Python</span><span class="ptag p">Scikit-Learn</span><span class="ptag t">Flask</span><span class="ptag t">ML Pipeline</span><span class="ptag g">Healthcare AI</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-header">
+          <div class="proj-title">Citrus Leaf Disease Detection — 90.12% Accuracy</div>
+          <div class="proj-year">2025</div>
+        </div>
+        <p class="proj-desc">Developed a hybrid deep learning system for citrus leaf disease classification that outperformed multiple baseline models. Integrated advanced image preprocessing, segmentation, and feature extraction (texture, colour, shape) to isolate diseased leaf regions and classify diseases — supporting early detection in precision agriculture.</p>
+        <div style="margin-bottom:12px">
+          <span class="highlight-badge">🌿 Prompt Relevance: Structured output prompting for model result interpretation</span>
+        </div>
+        <div class="proj-tags">
+          <span class="ptag p">TensorFlow</span><span class="ptag p">Keras</span><span class="ptag t">OpenCV</span><span class="ptag t">Image Processing</span><span class="ptag g">Precision Agriculture</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-header">
+          <div class="proj-title">Smart Energy Monitoring System</div>
+          <div class="proj-year">2025</div>
+        </div>
+        <p class="proj-desc">Built an IoT-based electricity monitoring and optimisation system that analyses real-time appliance usage and user behaviour patterns. Delivers intelligent energy-saving recommendations — suggesting alternative appliances based on environmental conditions and personalised user preferences.</p>
+        <div style="margin-bottom:12px">
+          <span class="highlight-badge">⚡ Prompt Relevance: Few-shot prompting for personalised recommendation generation</span>
+        </div>
+        <div class="proj-tags">
+          <span class="ptag p">Python</span><span class="ptag t">IoT</span><span class="ptag t">Kafka</span><span class="ptag g">Behavioural Analytics</span><span class="ptag g">Automation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="container">
+    <div class="section-eyebrow">Credentials</div>
+    <div class="section-title">Certifi<span>cations</span></div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-logo" style="background:rgba(0,114,240,.15);color:#0072f0">T</div>
+        <div class="cert-info">
+          <h4>Data Visualisation: Empowering Business with Insights</h4>
+          <p>TATA — Forage Job Simulation</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo" style="background:rgba(124,106,247,.15);color:var(--accent)">V</div>
+        <div class="cert-info">
+          <h4>Python for Data Analysis & Visualisation</h4>
+          <p>VIT</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo" style="background:rgba(93,232,193,.12);color:var(--accent2)">I</div>
+        <div class="cert-info">
+          <h4>Database Management System</h4>
+          <p>Infosys Springboard</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo" style="background:rgba(0,174,239,.15);color:#00aeef">D</div>
+        <div class="cert-info">
+          <h4>Data Analytics Job Simulation</h4>
+          <p>Deloitte — Forage</p>
+        </div>
+      </div>
+      <div class="cert-card" style="grid-column:span 2">
+        <div class="cert-logo" style="background:rgba(0,120,212,.15);color:#0078d4">MS</div>
+        <div class="cert-info">
+          <h4>Microsoft Azure: AI Fundamentals</h4>
+          <p>Microsoft Certified — Cloud AI foundational credential</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Why This Role</div>
+    <div class="section-title">Why I'm the Right <span>Candidate</span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px">
+        <div style="font-size:24px;margin-bottom:10px">🧠</div>
+        <h4 style="font-size:14px;font-weight:600;margin-bottom:8px">AI-Native Mindset</h4>
+        <p style="font-size:13px;color:var(--muted)">I don't just use AI tools — I integrate them into my problem-solving process. Every project I've built touches on real-world AI applications.</p>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px">
+        <div style="font-size:24px;margin-bottom:10px">🔬</div>
+        <h4 style="font-size:14px;font-weight:600;margin-bottom:8px">Research & Experimentation</h4>
+        <p style="font-size:13px;color:var(--muted)">My academic training in data science means I approach prompt design with an experimental, iterative mindset — test, measure, refine.</p>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px">
+        <div style="font-size:24px;margin-bottom:10px">🤝</div>
+        <h4 style="font-size:14px;font-weight:600;margin-bottom:8px">Cross-Team Collaboration</h4>
+        <p style="font-size:13px;color:var(--muted)">Experience collaborating across engineering and domain experts in group projects — ready to work with product and business teams.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-eyebrow">Let's Connect</div>
+    <div class="section-title">Get in <span>Touch</span></div>
+    <div class="contact-row">
+      <a class="contact-card" href="mailto:anushastudent2004@gmail.com">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-label">Email</div>
+        <div class="contact-val">anushastudent2004@gmail.com</div>
+      </a>
+      <a class="contact-card" href="tel:+918098677155">
+        <div class="contact-icon">📱</div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-val">+91 80986 77155</div>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/" target="_blank">
+        <div class="contact-icon">💼</div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-val">View Profile ↗</div>
+      </a>
+    </div>
+    <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <a class="contact-card" href="https://github.com/" target="_blank">
+        <div class="contact-icon">🐙</div>
+        <div class="contact-label">GitHub</div>
+        <div class="contact-val">View Repositories ↗</div>
+      </a>
+      <a class="contact-card" href="https://leetcode.com/" target="_blank">
+        <div class="contact-icon">⚡</div>
+        <div class="contact-label">LeetCode</div>
+        <div class="contact-val">Problem Solving Profile ↗</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  <div class="container">
+    <p>Anusha C · M.Tech CSE (Data Science) · VIT · <span>Prompt Engineer Intern Candidate</span> · Bangalore 2025</p>
+  </div>
+</div>
+
+</body>
+</html>
